@@ -59,3 +59,5 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 .vscode
 test/
 .prettierrc
+/src/generated/prisma
+migration_lock.toml

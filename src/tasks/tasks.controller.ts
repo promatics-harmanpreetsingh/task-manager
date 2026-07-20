@@ -10,7 +10,7 @@ import {
 } from '@nestjs/common';
 
 import type { Response } from 'express';
-import { CreateTaskDto } from 'src/dto/create-task.dto';
+import { CreateTaskDto } from '../dto/create-task.dto';
 
 interface Task {
   id?: number;
