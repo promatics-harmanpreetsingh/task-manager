@@ -61,3 +61,4 @@ test/
 .prettierrc
 /src/generated/prisma
 migration_lock.toml
+/src/generated/prisma

@@ -4,66 +4,36 @@ import {
   Get,
   Param,
   Post,
+  Req,
   Res,
   HttpStatus,
   Patch,
 } from '@nestjs/common';
 
-import type { Response } from 'express';
+import type {  Response } from 'express';
 import { CreateTaskDto } from '../dto/create-task.dto';
-
-interface Task {
-  id?: number;
-  title: string;
-  description?: string;
-  completed?: boolean;
-}
-
+import { PrismaService } from 'src/prisma/prisma.service';
+import { Task } from 'src/generated/prisma/client';
 @Controller('tasks')
 export class TasksController {
-  tasks: Task[] = [
-    {
-      id: 1,
-      title: 'Learn NestJS',
-      description: 'Finish CRUD project',
-    },
-    {
-      id: 2,
-      title: 'Go to gym',
-    },
-    {
-      id: 3,
-      title: 'cook food',
-      description: 'cook food at 8pm',
-    },
-  ];
+  constructor(private prismaService:PrismaService){}
 
   @Post()
   createTask(@Body() body: CreateTaskDto) {
-    console.log(body);
-
-    this.tasks.push(body);
-
-    return 'task has been added';
+   
   }
 
   @Get()
-  findAll(): Task[] {
-    return this.tasks;
+  findAll() {
+  
   }
 
   @Get(':id')
-  findOne(@Res({ passthrough: true }) res: Response, @Param('id') id: number) {
-    id = Number(id);
-    const task = this.tasks.filter((task) => task.id === id);
-
-    if (!task.length) {
-      return res.status(HttpStatus.NOT_FOUND).json({
-        message: 'no task found',
-      });
-    }
-
-    return task[0];
+  async findOne(@Res({passthrough:true}) res:Response,@Param("id") id:number) {
+    id = Number(id)
+    const result:Task  | null = await this.prismaService.task.findFirst({where:{id:id}})
+    console.log(result)
+   return result
   }
 
   @Patch(':id')
@@ -78,18 +48,5 @@ export class TasksController {
   ) {
     id = Number(id);
 
-    const task = this.tasks.filter((task) => task.id === id);
-
-    if (!task.length) {
-      return res.status(HttpStatus.NOT_FOUND).json({
-        message: 'no task found',
-      });
-    }
-
-    task[0].title = body.title ?? task[0].title;
-
-    task[0].description = body.description ?? task[0].description;
-
-    return 
   }
 }
